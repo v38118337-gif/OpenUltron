@@ -220,7 +220,13 @@ def _checks(wt: Path) -> tuple[bool, list[str]]:
             )
             ok &= r.returncode == 0
             notes.append(f"ruff {cmd[0]}: {'pass' if not r.returncode else 'FAIL'}")
+    source_py = [f for f in py if not f.startswith("tests/")]
     tests = [f for f in py if f.startswith("tests/")]
+    if source_py and not tests:
+        ok = False
+        notes.append(
+            "Refused: Python source changed without adding or updating a test."
+        )
     if tests:
         r = subprocess.run(
             [py_exe, "-m", "pytest", "-q", "-p", "no:cacheprovider", *tests],
@@ -232,8 +238,8 @@ def _checks(wt: Path) -> tuple[bool, list[str]]:
         ok &= r.returncode == 0
         tail = (r.stdout.strip().splitlines() or ["?"])[-1]
         notes.append(f"tests: {tail}")
-    else:
-        notes.append("No test was added or changed.")
+    elif not source_py:
+        notes.append("No Python source changed; no test file was required.")
     if any(f.startswith("frontend/") for f in changed):
         notes.append("Frontend files changed: not type-checked in phase 0.")
     return ok, notes
