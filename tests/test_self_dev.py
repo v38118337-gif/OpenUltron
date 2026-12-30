@@ -270,6 +270,11 @@ def test_self_dev_refuses_python_source_without_a_changed_test(tmp_path, monkeyp
         "_git",
         lambda *args, **kwargs: " M src/ultron/example.py",
     )
+    monkeypatch.setattr(
+        self_dev.subprocess,
+        "run",
+        lambda *args, **kwargs: type("Result", (), {"returncode": 0, "stdout": ""})(),
+    )
 
     ok, notes = self_dev._checks(tmp_path)
 
