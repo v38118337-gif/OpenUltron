@@ -259,3 +259,24 @@ def test_sentinel_look_needs_a_request_for_the_look():
         ("human mode", True),
     ):
         assert _route(said) == ("sentinel_mode", {"on": on}), said
+
+
+def test_self_dev_refuses_python_source_without_a_changed_test(tmp_path, monkeypatch):
+    source = tmp_path / "src" / "ultron" / "example.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("VALUE = 1\n", encoding="utf-8")
+    monkeypatch.setattr(
+        self_dev,
+        "_git",
+        lambda *args, **kwargs: " M src/ultron/example.py",
+    )
+    monkeypatch.setattr(
+        self_dev.subprocess,
+        "run",
+        lambda *args, **kwargs: type("Result", (), {"returncode": 0, "stdout": ""})(),
+    )
+
+    ok, notes = self_dev._checks(tmp_path)
+
+    assert not ok
+    assert any("without adding or updating a test" in note for note in notes)
