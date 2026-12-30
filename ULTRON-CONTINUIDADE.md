@@ -31,6 +31,9 @@ A árvore do repositório contém:
 
 - Criado `docs/architecture/programming-core.md`: arquitetura-alvo, política de recursos, limites de segurança e critérios de aceitação.
 - Criado `ULTRON-CONTINUIDADE.md`: registro operacional inicial.
+- Reforçado `self_dev._checks()`: mudanças em código Python exigem um arquivo de teste alterado; sem isso, a alteração não é considerada pronta.
+- Adicionado teste de regressão para a recusa de mudanças Python sem teste correspondente.
+- Aberto PR draft #1: https://github.com/v38118337-gif/OpenUltron/pull/1 (não mesclado).
 - As alterações estão limitadas à branch `work/ultron-programming-core`.
 - Nenhum arquivo de instalação local foi alterado.
 - Nenhum segredo foi copiado para o repositório.
@@ -38,7 +41,7 @@ A árvore do repositório contém:
 
 ## Testes e validação
 
-- Testes automatizados: ainda não executados nesta sessão.
+- Testes automatizados: ainda não executados nesta sessão. O PR draft não apresentou check runs/statuses no momento da consulta.
 - Execução real no PC/Android: não verificada.
 - Consumo de CPU/RAM: não medido após alterações.
 - Não declarar a capacidade de programação como implementada/ativa até concluir os critérios de aceitação.
